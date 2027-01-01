@@ -48,23 +48,39 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top nav a:hover{border-color:var(--gold)}
 .lang{display:flex;border:1px solid #8d9388}
 .lang button{min-width:42px;min-height:40px;font-size:14px;font-weight:600}
+.sound{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px 0 10px;border:1px solid #8d9388;font-size:14px;font-weight:600;white-space:nowrap}
+.sound:hover{border-color:var(--gold)}
+.sound[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sound .wave,.sound[aria-pressed=true] .mute{display:none}.sound[aria-pressed=true] .wave{display:inline}
 .lang [aria-pressed=true]{background:var(--gold);color:var(--ink)}
 
 /* Trang bìa */
-.cover{background:var(--green);color:#fff;overflow:hidden}
+.cover{position:relative;background:var(--green);color:#fff;overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.6s,transform 9s linear}
+.slides .on{opacity:1;transform:scale(1.07)}
+.slides::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#1c201a00 45%,#1c201aa6 88%)}
 .cover .wrap{position:relative;padding-top:clamp(36px,5vw,64px)}
 .frame{position:relative;display:grid;grid-template-columns:1fr minmax(0,400px) 1fr;align-items:end;gap:24px;min-height:min(calc(100svh - 110px),690px)}
-.frame::before,.frame::after{content:"";position:absolute;pointer-events:none}
-.frame::before{inset:0 -14px 72px;border-block:1px solid var(--gold)}
+.frame::before,.frame::after{content:"";position:absolute;pointer-events:none;z-index:1}
+.frame::before{inset:0 -14px 72px;background:linear-gradient(var(--gold),var(--gold)) top/100% 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/calc(50% - 200px) 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/calc(50% - 200px) 1px no-repeat}
 .frame::after{inset:-14px 0 58px;border-inline:1px solid var(--gold)}
-.cover .arch{grid-column:2;grid-row:1;align-self:stretch;margin-top:48px;border-color:var(--gold);border-bottom:0;padding:16px 16px 0;background:var(--green);z-index:1}
-.cover .arch img{filter:brightness(.72)}
-.cover .arch .star{fill:var(--gold)}
-.cover h1{position:absolute;inset-inline:0;top:44%;z-index:2;text-align:center;font-weight:800;font-size:clamp(40px,9.6vw,122px);line-height:1;letter-spacing:-.02em;pointer-events:none}
-.side{position:relative;z-index:2;padding:0 30px 108px;display:grid;gap:16px;justify-items:start}
+/* Ô cửa vòm: bóng đổ rất rộng phủ màu xanh lên mọi thứ bên ngoài ô cửa */
+.cover .arch{grid-column:2;grid-row:1;align-self:stretch;margin-top:48px;border:0;padding:16px 16px 0;z-index:0}
+.cover .arch::after{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-bottom:0;border-radius:inherit}
+.window{height:100%;border-radius:999px 999px 0 0;background:linear-gradient(#1c201a33 20%,#1c201aa6 45% 68%,#1c201a33);box-shadow:0 0 0 200vmax #464d44cc}
+.cover .arch .star{fill:var(--gold);z-index:1}
+.title{position:absolute;inset-inline:0;top:35%;z-index:2;text-align:center;pointer-events:none;display:grid;gap:clamp(12px,1.6vw,22px)}
+.cover h1{font-weight:800;font-size:clamp(40px,9.6vw,122px);line-height:1;letter-spacing:-.02em}
+.slogan{max-width:none;font-weight:500;font-stretch:116%;font-size:clamp(19px,2.3vw,30px);line-height:1.3;text-shadow:0 1px 14px #1c201a}
+.side{position:relative;z-index:2;padding:0 30px 104px;display:grid;gap:14px;justify-items:start}
 .side.r{grid-column:3;justify-items:end;text-align:right}
-.side p{font-size:17px;line-height:1.5;max-width:15em}
-.corner{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1;position:absolute;top:44px}
+.mission b{display:block;font-weight:600;color:var(--gold);margin-bottom:4px}
+.mission{font-size:17px;line-height:1.5;max-width:19em}
+.foot{position:absolute;inset:auto 0 6px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;line-height:1.35}
+.foot span{max-width:25em}
+.foot button{min-height:44px;padding-inline:4px;font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}
+.corner{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1;position:absolute;top:44px;z-index:1}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none}
 .btn:hover{background:#dddca0}
 .btn.line{background:none;color:#fff}.btn.line:hover{background:#ffffff1f}
@@ -181,13 +197,16 @@ dialog::backdrop{background:#1c201bd9}
   .frame{grid-template-columns:1fr minmax(0,360px) 1fr;min-height:0;padding-bottom:0}
   .cover .arch{aspect-ratio:3/4.1}
   .side,.side.r{grid-column:1/-1;grid-row:auto;text-align:center;justify-items:center;padding:0 20px}
-  .side.l{grid-row:2;padding-top:8px}.side.r{grid-row:3;padding-bottom:36px}
-  .side p{max-width:32em}.acts{justify-content:center!important}
+  .side.l{grid-row:2;padding-top:8px}.side.r{grid-row:3;padding-bottom:12px}
+  .mission{max-width:32em}
+  .foot{position:relative;inset:auto;grid-column:1/-1;grid-row:4;flex-direction:column;gap:0;text-align:center;padding:0 20px 14px}
   .frame::before,.frame::after{display:none}
   .corner{display:none}
-  .cover h1{top:clamp(150px,36vw,260px);font-size:clamp(40px,12vw,92px)}
+  .title{top:clamp(150px,34vw,250px)}.cover h1{font-size:clamp(40px,12vw,92px)}
+  .slogan{text-wrap:balance;max-width:min(300px,80vw);margin-inline:auto}
 }
 @media(max-width:620px){
+  .sound{padding-inline:9px}.sound span{display:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}
   .card .arch{padding:7px}.card .star{width:16px;height:16px}.card .arch .star:nth-of-type(1){right:-8.5px}.card .arch .star:nth-of-type(2){left:-8.5px}
   .card h3{font-size:17px}.card small{font-size:14px}
@@ -203,7 +222,7 @@ dialog::backdrop{background:#1c201bd9}
   .photos :not(.wide){height:170px}
   .pair .arch:first-child{margin-top:44px}.pair .arch:last-child{margin-bottom:44px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.slides .on{transform:none}}
 </style>
 </head>
 <body>
@@ -218,16 +237,25 @@ dialog::backdrop{background:#1c201bd9}
     <a href="#doi-ngu" data-en="Team">Đội ngũ</a>
     <a href="#lien-he" data-en="Contact">Liên hệ</a>
   </nav>
+  <button class="sound" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wave" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="mute" d="m16 9.500 5 5M21 9.500l-5 5"/></svg><span></span></button>
   <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button id="vi" aria-pressed="true">VI</button><button id="en" aria-pressed="false">EN</button></div>
 </div></div>
 
-<header class="cover"><div class="wrap"><div class="frame">
+<!-- Nhạc nền: muốn đổi bài, thay file nhac.mp3 bằng bản nhạc bạn có quyền sử dụng -->
+<audio id="nhac" src="nhac.mp3" loop preload="none"></audio>
+<header class="cover">
+<div class="slides" id="slides" aria-hidden="true"><img class="on" src="anh/axon-1.webp" alt=""></div>
+<div class="wrap"><div class="frame">
   <svg class="corner" style="left:60px" aria-hidden="true"><use href="#star"/></svg>
   <svg class="corner" style="right:60px" aria-hidden="true"><use href="#star"/></svg>
-  <h1>REART INTERIOR</h1>
-  <figure class="arch"><img src="anh/marq-1.webp" alt="Căn hộ The Marq do ReArt thi công" style="object-position:62% 50%"><svg class="star"><use href="#star"/></svg><svg class="star"><use href="#star"/></svg></figure>
-  <div class="side l"><p data-en="Interior and exterior design and construction">Thiết kế và thi công nội, ngoại thất</p></div>
+  <div class="title">
+    <h1>REART INTERIOR</h1>
+    <p class="slogan" data-en="Beautiful on paper, precise at handover">Đẹp từ bản vẽ, chuẩn đến bàn giao</p>
+  </div>
+  <div class="arch" aria-hidden="true"><div class="window"></div><svg class="star"><use href="#star"/></svg><svg class="star"><use href="#star"/></svg></div>
+  <div class="side l"><p class="mission"><b data-en="Our mission">Sứ mệnh</b><span data-en="To renew the places where people live and work through complete design and construction: functional, on schedule, with furniture from our own factory.">Làm mới không gian sống và làm việc bằng giải pháp thiết kế, thi công trọn gói: đúng công năng, đúng tiến độ, nội thất từ xưởng riêng.</span></p></div>
   <div class="side r"><a class="btn" href="#du-an" data-en="View projects">Xem dự án</a><a class="btn line" href="tel:0902758596">0902 758 596</a></div>
+  <div class="foot"><span data-en="AXON, 2022, a project by Director Hai Nguyen">AXON, 2022, dự án của Giám đốc Hai Nguyen</span><button id="pause"></button></div>
 </div></div></header>
 
 <main>
@@ -398,13 +426,47 @@ dialog::backdrop{background:#1c201bd9}
     }));
   };
 
+  // Ảnh nền trang đầu: thêm ảnh anh/axon-7.webp thì đổi SO_SLIDE thành 7
+  const SO_SLIDE = 6, GIAY = 6;
+  const khung = $('#slides'), slides = [khung.firstElementChild];
+  let hien = 0, chay = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const nap = k => { if (!slides[k]) { const m = new Image(); m.alt = ''; m.src = `anh/axon-${k + 1}.webp`; khung.append(m); slides[k] = m; } return slides[k]; };
+  setInterval(async () => {
+    if (!chay || document.hidden) return;
+    const sau = (hien + 1) % SO_SLIDE, m = nap(sau);
+    try { await m.decode(); } catch { return; }
+    if (!chay) return;
+    slides[hien].classList.remove('on'); m.classList.add('on'); hien = sau; nap((sau + 1) % SO_SLIDE);
+  }, GIAY * 1000);
+
+  // Nhạc nền: trình duyệt chỉ cho phát sau khi khách bấm nút
+  const nhac = $('#nhac'); let bat = false, tang = 0;
+  // Tăng, giảm dần trong 0,6 giây. Đếm theo bước vì iPhone không cho trang web chỉnh âm lượng
+  const amLuong = (den, xong) => { clearInterval(tang); const dau = nhac.volume; let b = 0; tang = setInterval(() => {
+    b++; nhac.volume = dau + (den - dau) * b / 15;
+    if (b === 15) { clearInterval(tang); if (xong) xong(); }
+  }, 40); };
+  const veNut = () => {
+    const a = lang === 'vi' ? ['Bật nhạc', 'Tắt nhạc', 'Dừng chuyển ảnh', 'Chạy chuyển ảnh'] : ['Music on', 'Music off', 'Pause slideshow', 'Play slideshow'];
+    $('#sound span').textContent = a[+bat]; $('#sound').setAttribute('aria-label', lang === 'vi' ? 'Nhạc nền' : 'Background music'); $('#sound').title = a[+bat];
+    $('#sound').setAttribute('aria-pressed', bat); $('#pause').textContent = a[chay ? 2 : 3];
+  };
+  $('#sound').onclick = async () => {
+    bat = !bat; veNut();
+    if (!bat) return amLuong(0, () => nhac.pause());
+    nhac.volume = 0;
+    try { await nhac.play(); if (bat) amLuong(.5); } catch { bat = false; veNut(); }
+  };
+  document.addEventListener('visibilitychange', () => { if (bat) document.hidden ? nhac.pause() : nhac.play().catch(() => { bat = false; veNut(); }); });
+  $('#pause').onclick = () => { chay = !chay; veNut(); };
+
   const dich = [...document.querySelectorAll('[data-en]')]; dich.forEach(e => { e.dataset.vi = e.textContent; });
   const doiNgonNgu = l => {
     lang = l; document.documentElement.lang = l; try { localStorage.setItem('reart-lang', l); } catch {}
     dich.forEach(e => { e.textContent = e.dataset[l]; });
     $('#vi').setAttribute('aria-pressed', l === 'vi'); $('#en').setAttribute('aria-pressed', l === 'en');
     document.title = l === 'vi' ? 'ReArt Interior | Thiết kế và thi công nội thất' : 'ReArt Interior | Interior design and build';
-    veTabs(); veLuoi(); veCot();
+    veTabs(); veLuoi(); veCot(); veNut();
   };
   $('#vi').onclick = () => doiNgonNgu('vi'); $('#en').onclick = () => doiNgonNgu('en');
   document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { nhom = a.dataset.go; veTabs(); veLuoi(); }));
