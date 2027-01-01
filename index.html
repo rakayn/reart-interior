@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReArt Interior | Thiết kế và thi công nội thất</title>
+<meta name="description" content="ReArt Interior thiết kế và thi công nội, ngoại thất: văn phòng, shophouse, nhà phố, căn hộ. Xưởng sản xuất nội thất riêng 400 m².">
+<meta property="og:title" content="ReArt Interior | Thiết kế và thi công nội thất">
+<meta property="og:description" content="Văn phòng, shophouse, nhà phố, căn hộ. Xem 21 dự án tiêu biểu.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rakayn.github.io/reart-interior/">
+<meta property="og:image" content="https://rakayn.github.io/reart-interior/anh/og.jpg">
+<meta name="theme-color" content="#4d544b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234d544b'/%3E%3Cpath d='M9 27V14a7 7 0 0 1 14 0v13z' fill='none' stroke='%23c8c77e' stroke-width='2'/%3E%3Cpath d='M16 11c.5 4 1.500 5 5 5.500-3.500.5-4.500 1.500-5 5.500-.5-4-1.500-5-5-5.500 3.500-.5 4.500-1.500 5-5.500z' fill='%23c8c77e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=Cormorant:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#4d544b;--deep:#3b413a;--gold:#c8c77e;--paper:#f7f6f1;--ink:#22261f;--soft:#5b6157;--line:#a9aca2;--plum:#251c20;--pink:#d6b9c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:59px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h2{font-weight:250;font-stretch:125%;font-size:clamp(32px,4.4vw,54px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+h3{font-weight:400;font-stretch:118%;font-size:20px;line-height:1.3}
+p{text-wrap:pretty;max-width:62ch}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(56px,8vw,112px)}
+.star{width:22px;height:22px;fill:var(--gold);position:absolute}
+
+/* Khung vòm đôi của hồ sơ ReArt */
+.arch{position:relative;display:block;padding:12px;border:1px solid var(--line);border-radius:999px 999px 0 0}
+.arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 0 0}
+.arch .star{fill:var(--green)}
+.arch .star:nth-of-type(1){right:-11.5px;top:38%}
+.arch .star:nth-of-type(2){left:-11.5px;top:70%}
+
+/* Thanh đầu trang */
+.top{position:sticky;top:0;z-index:5;background:var(--green);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);min-height:60px}
+.brand{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:clamp(14px,2.2vw,30px)}
+.top nav a{text-decoration:none;font-size:15px;padding-block:12px;border-bottom:1px solid transparent}
+.top nav a:hover{border-color:var(--gold)}
+.lang{display:flex;border:1px solid #8d9388}
+.lang button{min-width:42px;min-height:40px;font-size:14px;font-weight:600}
+.lang [aria-pressed=true]{background:var(--gold);color:var(--ink)}
+
+/* Trang bìa */
+.cover{background:var(--green);color:#fff;overflow:hidden}
+.cover .wrap{position:relative;padding-top:clamp(36px,5vw,64px)}
+.frame{position:relative;display:grid;grid-template-columns:1fr minmax(0,400px) 1fr;align-items:end;gap:24px;min-height:min(calc(100svh - 110px),690px)}
+.frame::before,.frame::after{content:"";position:absolute;pointer-events:none}
+.frame::before{inset:0 -14px 72px;border-block:1px solid var(--gold)}
+.frame::after{inset:-14px 0 58px;border-inline:1px solid var(--gold)}
+.cover .arch{grid-column:2;grid-row:1;align-self:stretch;margin-top:48px;border-color:var(--gold);border-bottom:0;padding:16px 16px 0;background:var(--green);z-index:1}
+.cover .arch img{filter:brightness(.72)}
+.cover .arch .star{fill:var(--gold)}
+.cover h1{position:absolute;inset-inline:0;top:44%;z-index:2;text-align:center;font-weight:800;font-size:clamp(40px,9.6vw,122px);line-height:1;letter-spacing:-.02em;pointer-events:none}
+.side{position:relative;z-index:2;padding:0 30px 108px;display:grid;gap:16px;justify-items:start}
+.side.r{grid-column:3;justify-items:end;text-align:right}
+.side p{font-size:17px;line-height:1.5;max-width:15em}
+.corner{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1;position:absolute;top:44px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{background:#dddca0}
+.btn.line{background:none;color:#fff}.btn.line:hover{background:#ffffff1f}
+
+/* Giới thiệu */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,7vw,104px);align-items:center}
+.about .text{display:grid;gap:20px}
+.about strong{font-weight:600;font-size:20px;color:var(--green)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.4vw,44px)}
+.pair .arch{aspect-ratio:3/5}.pair .arch:first-child{margin-top:72px}.pair .arch:last-child{margin-bottom:72px}
+
+/* Dịch vụ: thẻ vòm và mũi tên của hồ sơ */
+.serve{background:#fff}
+.serve .wrap{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);align-items:center;gap:0}
+.serve ul{display:grid;gap:28px}
+.tag{display:grid;grid-template-columns:1fr 92px;align-items:center;text-decoration:none}
+.tag span{background:#e4e5df;min-height:68px;display:grid;align-items:center;padding:8px 20px 8px 44px;font-stretch:112%;line-height:1.3;clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 50%)}
+.tag svg{width:92px;height:112px;padding:30px 20px 18px;background:var(--green);border-radius:46px 46px 0 0;fill:none;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.to .tag{grid-template-columns:92px 1fr}
+.to .tag span{padding:8px 44px 8px 20px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%)}
+.to a.tag:hover span{background:var(--gold)}
+.hub{position:relative;justify-self:center;width:164px;height:164px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.25;box-shadow:0 0 0 9px #fff,0 0 0 10px var(--green)}
+.hub::before{content:"";position:absolute;left:-24px;right:-24px;top:50%;height:1px;background:linear-gradient(90deg,var(--green) 14px,transparent 14px calc(100% - 14px),var(--green) calc(100% - 14px))}
+
+/* Dự án */
+.tabs{display:flex;flex-wrap:wrap;gap:8px 30px;margin:28px 0 44px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:48px;padding-inline:2px;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--soft)}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px clamp(20px,3vw,44px)}
+.card{display:grid;gap:16px;text-align:left;align-content:start;width:100%}
+.card .arch{aspect-ratio:3/4.1;padding:10px;transition:border-color .2s}
+.card .arch,.card .arch img{border-radius:999px}
+.card:hover .arch{border-color:var(--green)}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.card .in{display:grid;gap:3px;padding-inline:6px}
+.card small{font-size:15px;line-height:1.45;color:var(--soft)}
+
+/* Tiến độ */
+.time{background:var(--green);color:#fff}
+.time .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.time .head{display:grid;gap:18px}
+.bars li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5.2em;gap:16px;align-items:center;padding-block:13px;border-top:1px solid #727a6e}
+.bars li:last-child{border-bottom:1px solid #727a6e}
+.bars small{display:block;font-size:14px;color:#d5d8d0;line-height:1.3}
+.bars i{display:block;height:14px;background:var(--gold);border-radius:0 7px 7px 0}
+.bars b{font-weight:600;text-align:right;white-space:nowrap}
+
+/* Xưởng */
+.factory .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center}
+.photos{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .wide{grid-column:1/-1;aspect-ratio:16/9}
+.photos :not(.wide){aspect-ratio:auto;height:230px}
+.factory .text{display:grid;gap:22px}
+.nums{display:flex;gap:40px;flex-wrap:wrap}
+.nums dt{font-weight:250;font-stretch:125%;font-size:clamp(38px,4.4vw,54px);line-height:1.1;color:var(--green)}
+.nums dd{font-size:15px;color:var(--soft)}
+
+/* Đội ngũ: nền mận, chữ hồng của hồ sơ */
+.team{background:var(--plum);color:var(--pink);overflow:hidden}
+.serif{font-family:Cormorant,serif;font-weight:500;font-stretch:100%;font-size:clamp(44px,6vw,76px);line-height:1.05;letter-spacing:0}
+.team h2{text-align:center}
+.leads,.crew{display:grid;text-align:center;justify-items:center}
+.leads{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:52px}
+.leads::before{content:"";position:absolute;top:clamp(55px,9vw,110px);left:-50vw;right:-50vw;height:1px;background:#8d5f72}
+.leads img{position:relative;width:clamp(110px,18vw,220px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--pink);margin:0 auto 18px}
+.crew{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px;margin-top:52px}
+.crew img{width:88px;height:88px;object-fit:cover;border-radius:50%;margin:0 auto 12px}
+.team h3{color:#eddbe4}.crew h3{font-size:17px}
+.team small{font-size:15px;line-height:1.4;display:block}
+.boss{margin-top:clamp(56px,7vw,88px);border-top:1px solid #6b4a58;padding-top:44px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.boss ul.cv{display:grid;gap:12px;margin-top:16px}
+.boss .cv li{padding-left:24px;position:relative}
+.boss .cv li::before{content:"✦";position:absolute;left:0;font-size:13px;line-height:28px}
+.boss h3{font-size:24px}
+.past{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px;margin-top:20px}
+.past li{grid-column:span 2;display:grid;gap:4px;align-content:start}
+.past li:nth-child(-n+2){grid-column:span 3}
+.past img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:6px}
+.past b{font-weight:600;color:#eddbe4;line-height:1.35}
+
+/* Liên hệ */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,8vw,120px);align-items:center}
+.contact .text{display:grid;gap:26px;justify-items:start}
+.contact .serif{color:#443438}
+.big{display:grid;gap:4px;font-stretch:118%;font-weight:300;font-size:clamp(21px,2.7vw,32px);line-height:1.5}
+.big a{text-decoration:none;padding-block:6px;overflow-wrap:anywhere}.big a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.contact .arch{aspect-ratio:3/4.4}
+footer{background:var(--green);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding-block:26px;font-size:15px}
+
+/* Cửa sổ dự án */
+dialog{width:min(1080px,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:0 auto;border:0;padding:0;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#1c201bd9}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:flex-end;padding:10px 20px;background:var(--green);color:#fff}
+.bar button{min-height:44px;min-width:44px;padding-inline:14px;border:1px solid #8d9388;font-size:15px}
+.bar button:hover{background:#ffffff1f}.bar .x{margin-left:auto;background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.bar .x:hover{background:#dddca0}
+.sheet{padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px) 64px;display:grid;gap:20px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--soft)}
+.meta b{font-weight:600;color:var(--ink)}
+.shots{columns:2;column-gap:14px;margin-top:16px}
+.shots img{width:100%;margin-bottom:14px;break-inside:avoid;background:#e4e5df}
+.shots img:only-child,.shots.one{columns:1}
+
+@media(max-width:900px){
+  .top nav{display:none}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .about .wrap,.time .wrap,.factory .wrap,.boss,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .serve .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 22px}
+  .hub{order:-1;grid-column:1/-1;width:132px;height:132px}.hub::before{display:none}
+  .contact .arch{max-width:320px;width:100%;margin-inline:auto}
+  .frame{grid-template-columns:1fr minmax(0,360px) 1fr;min-height:0;padding-bottom:0}
+  .cover .arch{aspect-ratio:3/4.1}
+  .side,.side.r{grid-column:1/-1;grid-row:auto;text-align:center;justify-items:center;padding:0 20px}
+  .side.l{grid-row:2;padding-top:8px}.side.r{grid-row:3;padding-bottom:36px}
+  .side p{max-width:32em}.acts{justify-content:center!important}
+  .frame::before,.frame::after{display:none}
+  .corner{display:none}
+  .cover h1{top:clamp(150px,36vw,260px);font-size:clamp(40px,12vw,92px)}
+}
+@media(max-width:620px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}
+  .card .arch{padding:7px}.card .star{width:16px;height:16px}.card .arch .star:nth-of-type(1){right:-8.5px}.card .arch .star:nth-of-type(2){left:-8.5px}
+  .card h3{font-size:17px}.card small{font-size:14px}
+  .tabs{gap:4px 22px}
+  .tag,.to .tag{grid-template-columns:1fr;text-align:center}
+  .tag svg{order:-1;margin-inline:auto;width:80px;height:96px;padding:26px 16px 14px;border-radius:40px 40px 0 0}
+  .tag span,.to .tag span{clip-path:none;padding:8px;min-height:60px}
+  .leads{gap:10px}.leads h3{font-size:17px}.team small{font-size:14px}
+  .crew{grid-template-columns:repeat(6,minmax(0,1fr))}.crew li{grid-column:span 2}.crew li:nth-child(4){grid-column:2/span 2}
+  .past li,.past li:nth-child(-n+2){grid-column:span 3}.past li:first-child{grid-column:1/-1}
+  .bars li{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.bars i{grid-column:1/-1;grid-row:2;height:10px}
+  .shots{columns:1}
+  .photos :not(.wide){height:170px}
+  .pair .arch:first-child{margin-top:44px}.pair .arch:last-child{margin-bottom:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1 8.500 3.500 11 12 12-8.500 1-11 3.500-12 12-1-8.500-3.500-11-12-12C8.500 11 11 8.500 12 0z"/></symbol></svg>
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="#top">ReArt Interior</a>
+  <nav aria-label="Menu">
+    <a href="#gioi-thieu" data-en="About">Giới thiệu</a>
+    <a href="#du-an" data-en="Projects">Dự án</a>
+    <a href="#xuong" data-en="Factory">Xưởng</a>
+    <a href="#doi-ngu" data-en="Team">Đội ngũ</a>
+    <a href="#lien-he" data-en="Contact">Liên hệ</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button id="vi" aria-pressed="true">VI</button><button id="en" aria-pressed="false">EN</button></div>
+</div></div>
+
+<header class="cover"><div class="wrap"><div class="frame">
+  <svg class="corner" style="left:60px" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="corner" style="right:60px" aria-hidden="true"><use href="#star"/></svg>
+  <h1>REART INTERIOR</h1>
+  <figure class="arch"><img src="anh/marq-1.webp" alt="Căn hộ The Marq do ReArt thi công" style="object-position:62% 50%"><svg class="star"><use href="#star"/></svg><svg class="star"><use href="#star"/></svg></figure>
+  <div class="side l"><p data-en="Interior and exterior design and construction">Thiết kế và thi công nội, ngoại thất</p></div>
+  <div class="side r"><a class="btn" href="#du-an" data-en="View projects">Xem dự án</a><a class="btn line" href="tel:0902758596">0902 758 596</a></div>
+</div></div></header>
+
+<main>
+<section class="about band" id="gioi-thieu"><div class="wrap">
+  <div class="text">
+    <h2 data-en="About us">Về chúng tôi</h2>
+    <p data-en="ReArt is an experienced interior and exterior design and construction unit, covering every aspect of a project: planning, design, cost estimation, construction progress control, handover, and usage and operating instructions.">ReArt là đơn vị giàu kinh nghiệm trong thiết kế và thi công nội, ngoại thất, đảm nhận mọi khâu của dự án: lên kế hoạch, thiết kế, dự toán, kiểm soát tiến độ thi công, bàn giao và hướng dẫn sử dụng, vận hành.</p>
+    <p data-en="ReArt brings customers a space that is not only new but also effective in function, offering design ideas and construction methods to suit every need.">ReArt mang đến cho khách hàng không gian vừa mới mẻ vừa hiệu quả về công năng, với ý tưởng thiết kế và giải pháp thi công phù hợp từng nhu cầu.</p>
+    <strong data-en="We're here to refresh your space!">Chúng tôi ở đây để làm mới không gian của bạn!</strong>
+  </div>
+  <div class="pair">
+    <figure class="arch"><img src="anh/whistle-4.webp" alt="Whistle Office" loading="lazy" style="object-position:55% 50%"><svg class="star"><use href="#star"/></svg><svg class="star"><use href="#star"/></svg></figure>
+    <figure class="arch"><img src="anh/swanbay-1.webp" alt="Swanbay Apartment" loading="lazy" style="object-position:70% 50%"><svg class="star"><use href="#star"/></svg><svg class="star"><use href="#star"/></svg></figure>
+  </div>
+</div></section>
+
+<section class="serve band" aria-label="Dịch vụ"><div class="wrap">
+  <ul>
+    <li class="tag"><span data-en="Build, renovate">Thi công, cải tạo</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44h14M15 44V8M11 14h32M15 4l-6 10M15 4l24 10M36 14v12M29 44V34l7-6 7 6v10zM15 20l-4 6 4 6-4 6"/></svg></li>
+    <li class="tag"><span data-en="Design">Thiết kế</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44V32h14M4 44h16M22 44l3-10L40 19l7 7-15 15zM36 23l7 7M14 6a8 8 0 0 0-4 15v4h8v-4a8 8 0 0 0-4-15zM14 0v2M3 5l2 2M25 5l-2 2"/></svg></li>
+    <li class="tag"><span data-en="Furniture supply">Cung cấp nội thất</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8M2 26a4 4 0 0 1 8 0v4h12v-4a4 4 0 0 1 8 0v12H2zM6 38v5M26 38v5M39 14v29M34 43h10M35 2h8l4 12H31z"/></svg></li>
+  </ul>
+  <div class="hub">REART<br>INTERIOR</div>
+  <ul class="to">
+    <li><a class="tag" href="#du-an" data-go="office"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44h40M8 44V8l16-5v41M24 15h15v29M13 14h6M13 21h6M13 28h6M13 35h6M29 22h5M29 29h5M29 36h5"/></svg><span data-en="Office">Văn phòng</span></a></li>
+    <li><a class="tag" href="#du-an" data-go="house"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 44h42M7 44V22M29 44V22M3 23 18 9l15 14M11 15V7h5v4M14 44V32h8v12M15 23h6M29 28h9l5 6v10M34 44v-7h5v7"/></svg><span data-en="Shophouse, townhouse">Shophouse, nhà phố</span></a></li>
+    <li><a class="tag" href="#du-an" data-go="apartment"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42V18M4 36h40v6M44 36v-6a4 4 0 0 0-4-4H4M8 26v-5h12v5M14 5h20v10H14zM17 13l5-5 4 4 3-2 3 3"/></svg><span data-en="Apartment">Căn hộ</span></a></li>
+  </ul>
+</div></section>
+
+<section class="band" id="du-an"><div class="wrap">
+  <h2 data-en="Projects">Dự án</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Lọc dự án"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="time band"><div class="wrap">
+  <div class="head">
+    <h2 data-en="An 800 m² villa, renovated in 30 days">Cải tạo villa 800 m² trong 30 ngày</h2>
+    <p data-en="Actual completion times of projects ReArt has delivered, from apartments to an entire building.">Thời gian hoàn thành thực tế của các công trình ReArt đã bàn giao, từ căn hộ đến cả toà nhà.</p>
+  </div>
+  <ul class="bars" id="bars"></ul>
+</div></section>
+
+<section class="factory band" id="xuong"><div class="wrap">
+  <div class="photos">
+    <img class="wide" src="anh/xuong-2.webp" alt="Tủ gỗ đang hoàn thiện tại xưởng ReArt" loading="lazy">
+    <img src="anh/xuong-3.webp" alt="Thợ làm việc tại xưởng" loading="lazy">
+    <img src="anh/xuong-4.webp" alt="Chi tiết gỗ chạm khắc sơn xanh" loading="lazy">
+  </div>
+  <div class="text">
+    <h2 data-en="Our own factory">Xưởng sản xuất riêng</h2>
+    <p data-en="ReArt specialises in custom-made furniture production and supply. We advise on the latest interior trends and deliver fast design and construction with the highest quality standards.">ReArt chuyên sản xuất và cung cấp nội thất theo yêu cầu. Chúng tôi tư vấn theo xu hướng mới nhất, thiết kế và thi công nhanh với tiêu chuẩn chất lượng cao nhất.</p>
+    <dl class="nums">
+      <div><dt>400 m²</dt><dd data-en="manufacturing facility">nhà xưởng sản xuất</dd></div>
+      <div><dt>100 m²</dt><dd data-en="paint workshop, under expansion">xưởng sơn, đang mở rộng</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="team band" id="doi-ngu"><div class="wrap">
+  <h2 class="serif" data-en="Meet our team">Đội ngũ ReArt</h2>
+  <ul class="leads">
+    <li><img src="anh/nhansu-hoang.webp" alt="Hoang Nguyen" loading="lazy" style="object-position:60% 20%"><h3>Hoang Nguyen</h3><small data-en="Project Manager">Quản lý dự án</small></li>
+    <li><img src="anh/nhansu-hai.webp" alt="Hai Nguyen" loading="lazy" style="object-position:50% 45%"><h3>Hai Nguyen</h3><small data-en="Director">Giám đốc</small></li>
+    <li><img src="anh/nhansu-luan.webp" alt="Luan Le" loading="lazy" style="object-position:70% 20%"><h3>Luan Le</h3><small data-en="Designer Leader">Trưởng nhóm thiết kế</small></li>
+  </ul>
+  <ul class="crew">
+    <li><img src="anh/nhansu-tuan.webp" alt="Tuan Tran" loading="lazy" style="object-position:40% 30%"><h3>Tuan Tran</h3><small data-en="2D & 3D Graphics">Đồ hoạ 2D, 3D</small></li>
+    <li><img src="anh/nhansu-hang.webp" alt="Hang Nguyen" loading="lazy" style="object-position:50% 45%"><h3>Hang Nguyen</h3><small data-en="Sales Admin">Hành chính kinh doanh</small></li>
+    <li><img src="anh/nhansu-hung.webp" alt="Hung Nguyen" loading="lazy"><h3>Hung Nguyen</h3><small data-en="Site Supervisor">Giám sát công trình</small></li>
+    <li><img src="anh/nhansu-tu.webp" alt="Tu Nguyen" loading="lazy" style="object-position:40% 30%"><h3>Tu Nguyen</h3><small data-en="Site Supervisor">Giám sát công trình</small></li>
+    <li><img src="anh/nhansu-tien.webp" alt="Tien Bui" loading="lazy" style="object-position:52% 30%"><h3>Tien Bui</h3><small data-en="MEP Engineer">Kỹ sư cơ điện</small></li>
+  </ul>
+  <div class="boss">
+    <div>
+      <h3 data-en="Director Hai Nguyen: 10 years in construction">Giám đốc Hai Nguyen: 10 năm trong ngành xây dựng</h3>
+      <ul class="cv">
+        <li data-en="2 years as house and apartment construction supervisor at Pepper">2 năm giám sát thi công nhà ở và căn hộ tại công ty Pepper</li>
+        <li data-en="3 years of office construction supervision and 5 years of project management at ADP Group, a leading interior design and construction company">3 năm giám sát thi công văn phòng và 5 năm quản lý dự án tại ADP Group, một trong những công ty hàng đầu về thiết kế và thi công nội thất</li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-en="The director's highlight projects">Dự án tiêu biểu của Giám đốc</h3>
+      <ul class="past">
+        <li><img src="anh/gd-axon.webp" alt="AXON" loading="lazy"><b>AXON, 2022</b><small data-en="Office expansion, 1,400 m², Ree Tower">Mở rộng văn phòng, 1.400 m², Ree Tower</small></li>
+        <li><img src="anh/gd-cmc.webp" alt="CMC Corporation" loading="lazy"><b>CMC Corporation, 2022</b><small data-en="Office with the chairman's bedroom, 1,000 m²">Văn phòng kết hợp phòng nghỉ của chủ tịch, 1.000 m²</small></li>
+        <li><img src="anh/gd-hoangson.webp" alt="Hoang Son Long Hau" loading="lazy"><b>Hoang Son Long Hau</b><small data-en="900 m², Long Hau industrial park, built in 50 days">900 m², KCN Long Hậu, thi công 50 ngày</small></li>
+        <li><img src="anh/gd-columbia.webp" alt="Columbia Sportswear" loading="lazy"><b>Columbia Sportswear, 2021</b><small data-en="800 m² office, AB Building, District 1">Văn phòng 800 m², toà nhà AB, Quận 1</small></li>
+        <li><img src="anh/gd-ateam.webp" alt="Ateam Japan" loading="lazy"><b>Ateam Japan, 2021</b><small data-en="400 m², Friendship Building, District 1">400 m², toà nhà Friendship, Quận 1</small></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact band" id="lien-he"><div class="wrap">
+  <div class="text">
+    <h2 class="serif" data-en="Contact us">Liên hệ</h2>
+    <p data-en="Tell us about your space: where it is, its area, and when you would like it finished.">Hãy cho chúng tôi biết về không gian của bạn: địa điểm, diện tích và thời gian bạn muốn hoàn thành.</p>
+    <div class="big"><a href="tel:0902758596">0902 758 596</a><a href="mailto:reartinterior@gmail.com">reartinterior@gmail.com</a></div>
+  </div>
+  <figure class="arch"><img src="anh/tata-4.webp" alt="TATA Bakery" loading="lazy"><svg class="star"><use href="#star"/></svg><svg class="star"><use href="#star"/></svg></figure>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>ReArt Interior</span><span data-en="Design & Build">Thiết kế và thi công</span></div></footer>
+
+<dialog id="box" aria-labelledby="boxTen">
+  <div class="bar"><button id="prev" data-en="Previous">Dự án trước</button><button id="next" data-en="Next">Dự án sau</button><button class="x" id="close" data-en="Close">Đóng</button></div>
+  <div class="sheet"><h2 id="boxTen"></h2><div class="meta" id="boxMeta"></div><p id="boxMoTa"></p><div class="shots" id="boxAnh"></div></div>
+</dialog>
+
+<script src="du-an.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const NHOM = { all: { vi: 'Tất cả', en: 'All' }, office: { vi: 'Văn phòng', en: 'Office' }, house: { vi: 'Shophouse, nhà phố', en: 'Shophouse, townhouse' }, apartment: { vi: 'Căn hộ', en: 'Apartment' }, design: { vi: 'Thiết kế', en: 'Design' } };
+  // Cách cắt ảnh bìa để chủ thể nằm giữa khung
+  const CAT = { whistle: '50% 50%', galaxy: '72% 50%', brandup: '45% 50%', tata: '78% 50%', mimosa: '40% 50%', tps: '48% 50%', marq: '62% 50%', landmark: '30% 50%', estella: '38% 50%', cantavil: '68% 50%', riviera: '50% 50%', country: '58% 50%', swanbay: '45% 50%', solbar: '92% 50%', rakus: '8% 50%', btaskee: '8% 50%', nguyenxi: '50% 60%', lequangdinh: '52% 50%' };
+  const STAR = '<svg class="star" aria-hidden="true"><use href="#star"/></svg>';
+  let lang = 'vi', nhom = 'all', dang = 0;
+  try { lang = localStorage.getItem('reart-lang') === 'en' ? 'en' : 'vi'; } catch {}
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const ds = () => DU_AN.filter(d => nhom === 'all' || d.nhom === nhom);
+  const thongSo = d => [d.dienTich && d.dienTich + ' m²', d.nam].filter(Boolean).join(', ');
+
+  const veTabs = () => $('#tabs').replaceChildren(...Object.keys(NHOM).map(k => {
+    const b = el('button', '', NHOM[k][lang]);
+    b.setAttribute('aria-pressed', k === nhom);
+    b.onclick = () => { nhom = k; veTabs(); veLuoi(); };
+    return b;
+  }));
+
+  const veLuoi = () => $('#grid').replaceChildren(...ds().map((d, i) => {
+    const b = el('button', 'card'), a = el('span', 'arch'), img = new Image(), t = el('span', 'in');
+    img.loading = 'lazy'; img.src = `anh/${d.ma}-1.webp`; img.alt = ''; if (CAT[d.ma]) img.style.objectPosition = CAT[d.ma];
+    a.append(img); a.insertAdjacentHTML('beforeend', STAR + STAR);
+    t.append(el('h3', '', d.ten), el('small', '', thongSo(d)), el('small', '', d.noi[lang]));
+    b.append(a, t); b.onclick = () => mo(i);
+    return b;
+  }));
+
+  const mo = i => {
+    const l = ds(); dang = (i + l.length) % l.length; const d = l[dang];
+    $('#boxTen').textContent = d.ten; $('#boxMoTa').textContent = d.moTa[lang];
+    const nhan = lang === 'vi' ? ['Địa điểm', 'Diện tích', 'Năm', 'Thời gian'] : ['Location', 'Area', 'Year', 'Completed in'];
+    $('#boxMeta').replaceChildren(...[d.noi[lang], d.dienTich && d.dienTich + ' m²', d.nam, d.thoiGian && d.thoiGian[lang]].flatMap((v, k) => {
+      if (!v) return []; const s = el('span', '', nhan[k] + ' '); s.append(el('b', '', v)); return [s];
+    }));
+    $('#boxAnh').className = 'shots' + (d.soAnh < 2 ? ' one' : '');
+    $('#boxAnh').replaceChildren(...Array.from({ length: d.soAnh }, (_, k) => { const m = new Image(); m.src = `anh/${d.ma}-${k + 1}.webp`; m.alt = `${d.ten} ${k + 1}`; return m; }));
+    const box = $('#box'); if (!box.open) { box.showModal(); document.documentElement.style.overflow = 'hidden'; } box.scrollTop = 0;
+  };
+  $('#prev').onclick = () => mo(dang - 1); $('#next').onclick = () => mo(dang + 1); $('#close').onclick = () => $('#box').close();
+  $('#box').onclose = () => { document.documentElement.style.overflow = ''; };
+  $('#box').onclick = e => { if (e.target === $('#box')) $('#box').close(); };
+  $('#box').onkeydown = e => { if (e.key === 'ArrowLeft') mo(dang - 1); if (e.key === 'ArrowRight') mo(dang + 1); };
+
+  // Biểu đồ tiến độ: lấy thẳng từ du-an.js, 1 tháng tính 30 ngày
+  const ngay = d => { const [n, dv] = d.thoiGian.en.split(' '); return n * (/month/.test(dv) ? 30 : 1); };
+  const veCot = () => {
+    const l = DU_AN.filter(d => d.thoiGian).sort((a, b) => ngay(a) - ngay(b) || b.dienTich - a.dienTich), max = Math.max(...l.map(ngay));
+    $('#bars').replaceChildren(...l.map(d => {
+      const li = el('li'), t = el('span', '', d.ten), i = el('i');
+      t.append(el('small', '', d.dienTich ? d.dienTich + ' m²' : NHOM[d.nhom] && (lang === 'vi' ? 'Khách sạn' : 'Hotel')));
+      i.style.width = ngay(d) / max * 100 + '%'; li.append(t, i, el('b', '', d.thoiGian[lang])); return li;
+    }));
+  };
+
+  const dich = [...document.querySelectorAll('[data-en]')]; dich.forEach(e => { e.dataset.vi = e.textContent; });
+  const doiNgonNgu = l => {
+    lang = l; document.documentElement.lang = l; try { localStorage.setItem('reart-lang', l); } catch {}
+    dich.forEach(e => { e.textContent = e.dataset[l]; });
+    $('#vi').setAttribute('aria-pressed', l === 'vi'); $('#en').setAttribute('aria-pressed', l === 'en');
+    document.title = l === 'vi' ? 'ReArt Interior | Thiết kế và thi công nội thất' : 'ReArt Interior | Interior design and build';
+    veTabs(); veLuoi(); veCot();
+  };
+  $('#vi').onclick = () => doiNgonNgu('vi'); $('#en').onclick = () => doiNgonNgu('en');
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { nhom = a.dataset.go; veTabs(); veLuoi(); }));
+  doiNgonNgu(lang);
+}
+</script>
+</body>
+</html>
