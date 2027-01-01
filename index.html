@@ -187,6 +187,49 @@ dialog::backdrop{background:#1c201bd9}
 .shots img{width:100%;margin-bottom:14px;break-inside:avoid;background:#e4e5df}
 .shots img:only-child,.shots.one{columns:1}
 
+/* Quy trình từng bước của một dự án */
+dialog.case{width:min(1240px,100%)}
+.case .sheet{padding-bottom:0}
+.flow{display:grid;gap:clamp(48px,6vw,84px);margin-top:12px}
+.flow figure{display:grid;gap:8px;align-content:start}
+.flow figure a{display:block;overflow:hidden;background:#e4e5df}
+.flow figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.flow figure a:hover img{transform:scale(1.03)}
+.flow figcaption{font-size:15px;line-height:1.4;color:var(--soft)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)}
+.trio a{aspect-ratio:3/4}
+.trio figure:last-child figcaption{color:var(--ink);font-weight:600}
+.steps{position:sticky;top:64px;z-index:1;display:flex;background:var(--paper);overflow-x:auto;margin-inline:calc(-1*clamp(20px,5vw,56px));padding:10px clamp(20px,5vw,56px) 6px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.steps button{flex:1 0 auto;position:relative;min-height:52px;padding:22px 14px 4px 0;text-align:left;font-size:15px;white-space:nowrap}
+.steps button::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--green)}
+.steps button::after{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--green)}
+.steps button:last-child::before{display:none}
+.steps button:hover{text-decoration:underline;text-underline-offset:4px}
+.steps button:hover::after{background:var(--green)}
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,60px);scroll-margin-top:150px}
+.step .say{display:grid;gap:14px;align-content:start}
+.step h3{font-weight:300;font-stretch:122%;font-size:clamp(24px,2.6vw,32px);line-height:1.2;display:grid;gap:6px}
+.step h3 i{font-style:normal;font-weight:200;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--green)}
+.tip{background:#e8e8d3;padding:14px 18px;font-size:16px;line-height:1.55}
+.tip b{display:block;font-weight:600;color:var(--green)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;align-content:start}
+.pics a{aspect-ratio:4/3}
+.pics .rong{grid-column:1/-1}.pics .rong a{aspect-ratio:16/8}
+.pics .ve a{aspect-ratio:auto;background:#fff;padding:12px}
+.pics.ba{grid-template-columns:repeat(3,minmax(0,1fr))}.pics.ba figure:not(.rong) a{aspect-ratio:3/4}
+.need{display:grid;align-content:start}
+.need li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding-block:16px;border-top:1px solid var(--line);font-size:18px;line-height:1.5}
+.need li:last-child{border-bottom:1px solid var(--line)}
+.need svg{width:18px;height:18px;fill:var(--green);margin-top:5px}
+.versus{background:var(--green);color:#fff;margin-inline:calc(-1*clamp(20px,5vw,56px));padding:clamp(40px,5vw,72px) clamp(20px,5vw,56px);display:grid;gap:clamp(32px,4vw,52px);scroll-margin-top:60px}
+.versus h3{font-weight:250;font-stretch:125%;font-size:clamp(28px,3.6vw,44px);line-height:1.15}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:12px clamp(8px,1.4vw,16px)}
+.pair2 a{aspect-ratio:4/3}.pair2.cao a{aspect-ratio:3/4}
+.pair2 figcaption{color:#fff;font-weight:600;order:-1}
+.pair2 figure:first-child figcaption{color:var(--gold)}
+.pair2 p{grid-column:1/-1;max-width:70ch}
+.card .more{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
 @media(max-width:900px){
   .top nav{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -205,7 +248,12 @@ dialog::backdrop{background:#1c201bd9}
   .title{top:clamp(150px,34vw,250px)}.cover h1{font-size:clamp(40px,12vw,92px)}
   .slogan{text-wrap:balance;max-width:min(300px,80vw);margin-inline:auto}
 }
+@media(max-width:760px){
+  .step{grid-template-columns:minmax(0,1fr)}
+  .step h3{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+}
 @media(max-width:620px){
+  .flow figcaption{font-size:14px}.pics{gap:16px 10px}.need li{font-size:17px}
   .sound{padding-inline:9px}.sound span{display:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}
   .card .arch{padding:7px}.card .star{width:16px;height:16px}.card .arch .star:nth-of-type(1){right:-8.5px}.card .arch .star:nth-of-type(2){left:-8.5px}
@@ -365,10 +413,11 @@ dialog::backdrop{background:#1c201bd9}
 
 <dialog id="box" aria-labelledby="boxTen">
   <div class="bar"><button id="prev" data-en="Previous">Dự án trước</button><button id="next" data-en="Next">Dự án sau</button><button class="x" id="close" data-en="Close">Đóng</button></div>
-  <div class="sheet"><h2 id="boxTen"></h2><div class="meta" id="boxMeta"></div><p id="boxMoTa"></p><div class="shots" id="boxAnh"></div></div>
+  <div class="sheet"><h2 id="boxTen"></h2><div class="meta" id="boxMeta"></div><p id="boxMoTa"></p><div id="boxAnh"></div></div>
 </dialog>
 
 <script src="du-an.js"></script>
+<script src="quy-trinh.js"></script>
 <script>
 {
   const $ = s => document.querySelector(s);
@@ -390,14 +439,43 @@ dialog::backdrop{background:#1c201bd9}
     return b;
   }));
 
+  const coQuyTrinh = d => typeof QUY_TRINH !== 'undefined' && QUY_TRINH[d.ma];
+
   const veLuoi = () => $('#grid').replaceChildren(...ds().map((d, i) => {
     const b = el('button', 'card'), a = el('span', 'arch'), img = new Image(), t = el('span', 'in');
     img.loading = 'lazy'; img.src = `anh/${d.ma}-1.webp`; img.alt = ''; if (CAT[d.ma]) img.style.objectPosition = CAT[d.ma];
     a.append(img); a.insertAdjacentHTML('beforeend', STAR + STAR);
     t.append(el('h3', '', d.ten), el('small', '', thongSo(d)), el('small', '', d.noi[lang]));
+    if (coQuyTrinh(d)) t.append(el('small', 'more', lang === 'vi' ? 'Xem quy trình thực hiện' : 'See the full process'));
     b.append(a, t); b.onclick = () => mo(i);
     return b;
   }));
+
+  // ---- Trình bày quy trình một dự án (nội dung trong quy-trinh.js) ----
+  const veQuyTrinh = (d, qt) => {
+    const hinh = (f, chu, cls) => {
+      const fig = el('figure', cls || ''), a = el('a'), m = new Image();
+      a.href = m.src = `anh/${d.ma}/${f}.webp`; a.target = '_blank'; a.rel = 'noopener'; m.loading = 'lazy'; m.alt = chu;
+      a.append(m); fig.append(a, el('figcaption', '', chu)); return fig;
+    };
+    const trio = el('div', 'trio'); trio.append(...qt.moDau.map(x => hinh(x.f, x.chu[lang])));
+    const buoc = qt.buoc.map((b, k) => {
+      const sec = el('section', 'step'), say = el('div', 'say'), h = el('h3', '', '');
+      h.append(el('i', '', k + 1), el('span', '', b.ten[lang])); say.append(h, el('p', '', b.noiDung[lang]));
+      if (b.ghiChu) { const t = el('p', 'tip'); t.append(el('b', '', lang === 'vi' ? 'Ghi chú' : 'Note'), b.ghiChu[lang]); say.append(t); }
+      let phai;
+      if (b.y) { phai = el('ul', 'need'); phai.append(...b.y.map(y => { const li = el('li'); li.innerHTML = '<svg aria-hidden="true"><use href="#star"/></svg>'; li.append(el('span', '', y[lang])); return li; })); }
+      else { phai = el('div', 'pics' + (b.baCot ? ' ba' : '')); phai.append(...b.anh.map(x => hinh(x.f, x.chu[lang], (x.rong ? 'rong ' : '') + (/matbang/.test(x.f) ? 've' : '')))); }
+      sec.append(say, phai); return sec;
+    });
+    const vs = el('section', 'versus'); vs.append(el('h3', '', qt.doiChieu.ten[lang]), ...qt.doiChieu.cap.map(c => {
+      const p = el('div', 'pair2' + (/mattien/.test(c.ve) ? ' cao' : ''));
+      p.append(hinh(c.ve, lang === 'vi' ? 'Bản vẽ 3D' : '3D design'), hinh(c.that, lang === 'vi' ? 'Thực tế' : 'As built'), el('p', '', c.chu[lang])); return p;
+    }));
+    const nav = el('nav', 'steps'); nav.setAttribute('aria-label', lang === 'vi' ? 'Các bước' : 'Steps');
+    nav.append(...[...qt.buoc.map((b, k) => [b.ngan[lang], buoc[k]]), [lang === 'vi' ? 'Đối chiếu' : 'Compare', vs]].map(([t, dich]) => { const b = el('button', '', t); b.onclick = () => dich.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return b; }));
+    return [trio, nav, ...buoc, vs];
+  };
 
   const mo = i => {
     const l = ds(); dang = (i + l.length) % l.length; const d = l[dang];
@@ -406,12 +484,15 @@ dialog::backdrop{background:#1c201bd9}
     $('#boxMeta').replaceChildren(...[d.noi[lang], d.dienTich && d.dienTich + ' m²', d.nam, d.thoiGian && d.thoiGian[lang]].flatMap((v, k) => {
       if (!v) return []; const s = el('span', '', nhan[k] + ' '); s.append(el('b', '', v)); return [s];
     }));
-    $('#boxAnh').className = 'shots' + (d.soAnh < 2 ? ' one' : '');
-    $('#boxAnh').replaceChildren(...Array.from({ length: d.soAnh }, (_, k) => { const m = new Image(); m.src = `anh/${d.ma}-${k + 1}.webp`; m.alt = `${d.ten} ${k + 1}`; return m; }));
+    const qt = coQuyTrinh(d), anh = $('#boxAnh');
+    $('#box').classList.toggle('case', !!qt);
+    anh.className = qt ? 'flow' : 'shots' + (d.soAnh < 2 ? ' one' : '');
+    anh.replaceChildren(...(qt ? veQuyTrinh(d, qt) : Array.from({ length: d.soAnh }, (_, k) => { const m = new Image(); m.src = `anh/${d.ma}-${k + 1}.webp`; m.alt = `${d.ten} ${k + 1}`; return m; })));
+    history.replaceState(null, '', '#' + d.ma);
     const box = $('#box'); if (!box.open) { box.showModal(); document.documentElement.style.overflow = 'hidden'; } box.scrollTop = 0;
   };
   $('#prev').onclick = () => mo(dang - 1); $('#next').onclick = () => mo(dang + 1); $('#close').onclick = () => $('#box').close();
-  $('#box').onclose = () => { document.documentElement.style.overflow = ''; };
+  $('#box').onclose = () => { document.documentElement.style.overflow = ''; history.replaceState(null, '', location.pathname + location.search); };
   $('#box').onclick = e => { if (e.target === $('#box')) $('#box').close(); };
   $('#box').onkeydown = e => { if (e.key === 'ArrowLeft') mo(dang - 1); if (e.key === 'ArrowRight') mo(dang + 1); };
 
@@ -471,6 +552,9 @@ dialog::backdrop{background:#1c201bd9}
   $('#vi').onclick = () => doiNgonNgu('vi'); $('#en').onclick = () => doiNgonNgu('en');
   document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { nhom = a.dataset.go; veTabs(); veLuoi(); }));
   doiNgonNgu(lang);
+  // Link chia sẻ thẳng tới một dự án, ví dụ .../reart-interior/#tata
+  const moTheoLink = () => { const k = DU_AN.findIndex(d => '#' + d.ma === location.hash); if (k >= 0) { nhom = 'all'; veTabs(); veLuoi(); mo(k); } };
+  addEventListener('hashchange', moTheoLink); moTheoLink();
 }
 </script>
 </body>
